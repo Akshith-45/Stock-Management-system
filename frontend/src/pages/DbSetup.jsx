@@ -8,11 +8,11 @@ const DbSetup = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    host: 'localhost',
-    port: '3306',
-    username: 'root',
-    password: 'Praveen@1978',
-    database: 'Thirumala_Marketers'
+    host: '',
+    port: '',
+    username: '',
+    password: '',
+    database: ''
   });
 
   const [error, setError] = useState('');
@@ -214,7 +214,7 @@ const DbSetup = () => {
               value={formData.database}
               className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-500 cursor-not-allowed"
             />
-            <span className="text-[10px] text-slate-500">Connecting strictly to your existing "Thirumala_Marketers" schema.</span>
+            <span className="text-[10px] text-slate-500">Connecting strictly to your existing "defaultdb" schema.</span>
           </div>
 
           <button

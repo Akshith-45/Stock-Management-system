@@ -13,8 +13,8 @@ const dbConfig = {
   host: process.env.DB_HOST || 'localhost',
   port: process.env.DB_PORT || 3306,
   user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASS || 'Praveen@1978',
-  database: process.env.DB_NAME || 'Thirumala_Marketers',
+  password: process.env.DB_PASSWORD || 'Praveen@1978',
+  database: process.env.DB_NAME || 'defaultdb',
 };
 
 async function testAndInitConnection(config = dbConfig) {
@@ -27,7 +27,10 @@ async function testAndInitConnection(config = dbConfig) {
       port: config.port,
       user: config.user,
       password: config.password,
-      database: config.database
+      database: config.database,
+      ssl: {
+        rejectUnauthorized: false
+      }
     });
 
     console.log('Database connection successful! Initializing tables...');
@@ -42,7 +45,10 @@ async function testAndInitConnection(config = dbConfig) {
       database: config.database,
       waitForConnections: true,
       connectionLimit: 10,
-      queueLimit: 0
+      queueLimit: 0,
+      ssl: {
+        rejectUnauthorized: false
+      }
     });
 
     isConnected = true;
@@ -70,7 +76,7 @@ JWT_SECRET=${process.env.JWT_SECRET || 'thirumala_marketers_super_secret_key_123
 DB_HOST=${config.host}
 DB_PORT=${config.port}
 DB_USER=${config.user}
-DB_PASS=${config.password}
+DB_PASSWORD=${config.password}
 DB_NAME=${config.database}
 `;
   fs.writeFileSync(envPath, envContent);
