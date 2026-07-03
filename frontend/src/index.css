@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background-color: #020617; /* slate-950 */
+}
+::-webkit-scrollbar-thumb {
+  background-color: #1e293b; /* slate-800 */
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #334155; /* slate-700 */
+}
+
+/* Premium Card and UI effects */
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-nav {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: all 0.6s ease;
+}
+.glow-btn:hover::after {
+  left: 100%;
+}
+
+/* A4 Print Styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body {
+    margin: 0;
+    background-color: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Hide non-printable elements */
+  .print-hidden,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Force A4 print sheet to take full page with zero offset */
+  .print-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-after: avoid !important;
+    page-break-before: avoid !important;
+  }
+}
+
+/* Light Mode Theme Variable Mappings */
+html.light {
+  /* Main Backgrounds */
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #ffffff;
+  --color-slate-850: #f1f5f9;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+
+  /* Text Colors */
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #0f172a;
+
+  /* Remap indigo (primary UI theme color) to purple/violet for the purple requirement */
+  --color-indigo-400: #7c3aed;
+  --color-indigo-500: #8b5cf6;
+  --color-indigo-600: #7c3aed;
+  --color-indigo-650: #6d28d9;
+  --color-indigo-700: #6d28d9;
+}
+
+/* Glass panel background overrides for Light Mode */
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .glass-nav {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Specific light mode scrollbars */
+html.light ::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Ensure clean input fields in light mode */
+html.light input, 
+html.light select, 
+html.light textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+html.light input:focus, 
+html.light select:focus, 
+html.light textarea:focus {
+  border-color: #7c3aed !important;
+}
+
+/* Fix dropdown option colors */
+html.light option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Autocomplete search drawer dropdown panels */
+html.light .absolute.z-50.glass-card {
+  background-color: #ffffff !important;
+}
+
+/* Specific overrides for tables */
+html.light th {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+html.light td {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Fix shadow glow color for primary purple buttons */
+html.light .shadow-indigo-600\/20,
+html.light .shadow-indigo-600\/25,
+html.light .shadow-indigo-500\/20 {
+  box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.2), 0 4px 6px -4px rgba(124, 58, 237, 0.2) !important;
+}
+

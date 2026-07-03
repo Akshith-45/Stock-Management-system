@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.cache/
+*.zip
+.env
+temp_build/
+.env.local
+.DS_Store

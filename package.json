@@ -1,0 +1,14 @@
+{
+  "name": "thirumala-marketers",
+  "version": "1.0.0",
+  "description": "Thirumala Marketers - Complete Inventory Management System",
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
